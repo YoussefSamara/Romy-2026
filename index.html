@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إلى رومي - رحلتنا في 2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: {
+              50: '#fff5f6',
+              100: '#ffe4e8',
+              200: '#fecdd6',
+              300: '#fda4b6',
+              400: '#fb718f',
+              500: '#f43f69',
+            },
+            cream: '#fdf8f5',
+            burgundy: {
+              700: '#881337',
+              800: '#6b0f2c',
+              900: '#4c0519',
+            },
+            rosegold: '#c98a7d',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #fdf8f5;
+      color: #4c0519;
+      overflow-x: hidden;
+    }
+
+    /* Soft Floating Bokeh / Hearts Background */
+    .particles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-particle {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.2) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(254, 205, 214, 0.65);
+      box-shadow: 0 20px 50px -15px rgba(136, 19, 55, 0.12);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive Envelope Animation */
+    .envelope-wrapper {
+      perspective: 1000px;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .letter-content {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease 0.2s;
+    }
+
+    .envelope-open .letter-content {
+      max-height: 1100px;
+      opacity: 1;
+    }
+
+    /* Confetti / Hearts Burst */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      animation: burstAnim 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstAnim {
+      0% {
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-blush-200 selection:text-burgundy-900">
+
+  <!-- Background Floating Particles -->
+  <div id="particles" class="particles-container"></div>
+
+  <!-- 1. Hero Section -->
+  <section id="hero" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 py-20 text-center bg-gradient-to-b from-blush-50 via-cream to-cream">
+    <div class="max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-blush-200 text-burgundy-700 text-sm font-semibold mb-8 shadow-sm">
+        <i class="fa-solid fa-sparkles text-rosegold"></i>
+        <span>إلى رومي — رحلتنا في 2026</span>
+      </div>
+
+      <h1 class="font-amiri text-4xl sm:text-5xl md:text-6xl font-bold text-burgundy-900 leading-tight mb-6">
+        لكِ يا رومي يا أغلى الناس..<br>
+        <span class="text-blush-500">عن رحلتنا في 2026</span>
+      </h1>
+
+      <p class="text-base sm:text-lg md:text-xl text-burgundy-700/80 leading-relaxed max-w-2xl mx-auto mb-10 font-normal">
+        من أول نظرة في شهر ٣ لحد ما بقيتِ من نصيبي وخطيبتي وأجمل حاجة في حياتي..
+        عملتلك الصفحة دي عشان أحكي لك قصتنا من قلبي، وأقولك بحبك يا رومي.
+      </p>
+
+      <a href="#timeline" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-semibold text-base sm:text-lg shadow-lg shadow-burgundy-700/25 transition-all duration-300 hover:-translate-y-1">
+        <span>ابدئي الرحلة</span>
+        <i class="fa-solid fa-arrow-down animate-bounce"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Timeline ("رحلتنا في 2026") -->
+  <section id="timeline" class="relative z-10 py-24 px-5 sm:px-8 max-w-5xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="text-rosegold font-bold text-sm tracking-wide">٣٦٥ يوم غيروا حياتي</span>
+      <h2 class="font-amiri text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-900 mt-2 mb-4">رحلتنا في 2026</h2>
+      <p class="text-burgundy-700/75 max-w-xl mx-auto text-sm sm:text-base">اضغطي على كل محطة علشان تقرئي إحساسي في اليوم ده</p>
+    </div>
+
+    <div class="relative border-r-2 border-blush-200 pr-6 sm:pr-10 space-y-8">
+      <!-- Milestone 1: March 2026 -->
+      <div class="reveal relative">
+        <div class="absolute -right-[33px] sm:-right-[49px] top-6 w-4 h-4 rounded-full bg-blush-500 ring-4 ring-blush-100"></div>
+        <button onclick="toggleMilestone(this)" class="w-full text-right glass-card rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-blush-100 text-blush-500 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-eye"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-burgundy-900">شهر 3</h3>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-burgundy-700/50 transition-transform duration-300 chevron-icon"></i>
+          </div>
+          <div class="milestone-body hidden mt-5 pt-5 border-t border-blush-100 text-burgundy-800 leading-relaxed text-sm sm:text-base">
+            أول يوم شفتك فيه وإنتي جاية تقدمي على الشغل، بجد سحرتيني بجمالك ومكنتش قادر أنزل عيني من عليكي. كان نفسي أكلمك بجد وقتها، وكنت بتمنى بجد إنك تتقبلي في الشغل عشان أقدر أشوفك على طول. ولما اتقبلتي بجد كنت مبسوط أوي مع إني كنت عارف إني مش هقدر أعمل حاجة، بس كنت بقول ما شاء الله على الجمال والاحترام ده والأدب والأخلاق.
+          </div>
+        </button>
+      </div>
+
+      <!-- Milestone 2: July 2026 -->
+      <div class="reveal relative">
+        <div class="absolute -right-[33px] sm:-right-[49px] top-6 w-4 h-4 rounded-full bg-rosegold ring-4 ring-blush-100"></div>
+        <button onclick="toggleMilestone(this)" class="w-full text-right glass-card rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-rose-100 text-burgundy-700 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-moon"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-burgundy-900">شهر 7</h3>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-burgundy-700/50 transition-transform duration-300 chevron-icon"></i>
+          </div>
+          <div class="milestone-body hidden mt-5 pt-5 border-t border-blush-100 text-burgundy-800 leading-relaxed text-sm sm:text-base">
+            قعدت 4 شهور مغرم بيكي بجد بس مكنتش قادر أكلمك، بس أول لما جتلي الفرصة كنت هعمل أي حاجة عشان أوصلك، رغم إني كنت واخد عهد على نفسي إني مش هحب تاني غير لما ربنا يكرمني بالزوجة الصالحة. مع إني كنت معجب بيكي جداً بس كنت بقاوم نفسي، بس إنتي كسرتي كل الحواجز واقتحمتي قلبي وسيطرتي عليا.. بحبك بجد. وفي يوم حلمت بيكي، كنت شايفك ملاك أو حور عين بشعر سايح ووشك بدر منور، كنت هتجنن عليكي بجد، ومن ساعتها قلت هحارب الدنيا كلها عشان أوصلك.
+          </div>
+        </button>
+      </div>
+
+      <!-- Milestone 3: July 28, 2026 -->
+      <div class="reveal relative">
+        <div class="absolute -right-[33px] sm:-right-[49px] top-6 w-4 h-4 rounded-full bg-blush-400 ring-4 ring-blush-100"></div>
+        <button onclick="toggleMilestone(this)" class="w-full text-right glass-card rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-rosegold flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-hands-praying"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-burgundy-900">28 / 7</h3>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-burgundy-700/50 transition-transform duration-300 chevron-icon"></i>
+          </div>
+          <div class="milestone-body hidden mt-5 pt-5 border-t border-blush-100 text-burgundy-800 leading-relaxed text-sm sm:text-base">
+            يوم 28/7 كلمت حد عشان يوصلني بيكي وكنت متحمس أوي بجد، وجالي الرد إنك مش موافقة بيا.. كنت نفسي أموت بجد، وكنت بنزل أصلي الفجر وأقعد أدعي كتير جداً إن ربنا يجمعني بيكي، بس ما يئستش خالص.
+          </div>
+        </button>
+      </div>
+
+      <!-- Milestone 4: August 29, 2026 -->
+      <div class="reveal relative">
+        <div class="absolute -right-[33px] sm:-right-[49px] top-6 w-4 h-4 rounded-full bg-blush-500 ring-4 ring-blush-100"></div>
+        <button onclick="toggleMilestone(this)" class="w-full text-right glass-card rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-blush-100 text-blush-500 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-burgundy-900">29 / 8</h3>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-burgundy-700/50 transition-transform duration-300 chevron-icon"></i>
+          </div>
+          <div class="milestone-body hidden mt-5 pt-5 border-t border-blush-100 text-burgundy-800 leading-relaxed text-sm sm:text-base">
+            شهر كامل بحاول أوصلك وعمال بفكر، ويوم 29/8 شغلتك معايا في الدعم الفني. كان أول يوم أقعد معاكي فيه بجد، كنت محظوظ جداً إني كنت قاعد جنب القمر بجد، وقعدت أسبوعين بفكر أعمل إيه.
+          </div>
+        </button>
+      </div>
+
+      <!-- Milestone 5: September 14, 2026 -->
+      <div class="reveal relative">
+        <div class="absolute -right-[33px] sm:-right-[49px] top-6 w-4 h-4 rounded-full bg-rosegold ring-4 ring-blush-100"></div>
+        <button onclick="toggleMilestone(this)" class="w-full text-right glass-card rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-rose-100 text-burgundy-700 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-paper-plane"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-burgundy-900">14 / 9</h3>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-burgundy-700/50 transition-transform duration-300 chevron-icon"></i>
+          </div>
+          <div class="milestone-body hidden mt-5 pt-5 border-t border-blush-100 text-burgundy-800 leading-relaxed text-sm sm:text-base">
+            يوم 14/9 كان أول مرة أتجرأ وآخد الخطوة دي، بعتلك رسالة بعد معاناة عشان أعترفلك بحبي ليكي، وردك نزل على قلبي زي السكينة لإني عرفت إنك ما رفضتيش، بس كنت قلقان وكان عندي أمل. قعدنا شهر بحاله نتكلم كأصدقاء واتعرفت عليكي شوية.
+          </div>
+        </button>
+      </div>
+
+      <!-- Milestone 6: October 14, 2026 -->
+      <div class="reveal relative">
+        <div class="absolute -right-[33px] sm:-right-[49px] top-6 w-4 h-4 rounded-full bg-blush-500 ring-4 ring-blush-100"></div>
+        <button onclick="toggleMilestone(this)" class="w-full text-right glass-card rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-blush-100 text-blush-500 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-burgundy-900">14 / 10</h3>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-burgundy-700/50 transition-transform duration-300 chevron-icon"></i>
+          </div>
+          <div class="milestone-body hidden mt-5 pt-5 border-t border-blush-100 text-burgundy-800 leading-relaxed text-sm sm:text-base">
+            وجه اليوم المنتظر 14/10 بعد شهر بحاله بعاني. كلمتك تاني أعترفلك بحبي وإني عايز رد عشان فعلاً مش مستحمل، وجالي أحلى رد في الدنيا. كنت ساعتها في البريك وفي الشارع وإنتي كنتي شغالة من البيت، كان يوم سبت.. كنت هموت وأتنطط في الشارع! ردك كان إنك موافقة بيا ومش رافضة، ساعتها خلاص الحياة رجعتلي، بس كان شرطك نتخطب بعد الامتحانات.
+          </div>
+        </button>
+      </div>
+
+      <!-- Milestone 7: November 13, 2026 -->
+      <div class="reveal relative">
+        <div class="absolute -right-[33px] sm:-right-[49px] top-6 w-4 h-4 rounded-full bg-rosegold ring-4 ring-blush-100"></div>
+        <button onclick="toggleMilestone(this)" class="w-full text-right glass-card rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-rosegold flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-burgundy-900">13 / 11</h3>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-burgundy-700/50 transition-transform duration-300 chevron-icon"></i>
+          </div>
+          <div class="milestone-body hidden mt-5 pt-5 border-t border-blush-100 text-burgundy-800 leading-relaxed text-sm sm:text-base">
+            يوم 13/11 قلتيلي إن فيه عريس جاي، كنت هموت نفسي بجد وأخدت قرار إني أكلم بابا حتى لو غصب عنك. ولما نزلت إجازة أخدت رقم بابا عشان أكلمه.
+          </div>
+        </button>
+      </div>
+
+      <!-- Milestone 8: December 9, 2026 -->
+      <div class="reveal relative">
+        <div class="absolute -right-[33px] sm:-right-[49px] top-6 w-4 h-4 rounded-full bg-blush-400 ring-4 ring-blush-100"></div>
+        <button onclick="toggleMilestone(this)" class="w-full text-right glass-card rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-rose-100 text-burgundy-700 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-phone-volume"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-burgundy-900">9 / 12</h3>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-burgundy-700/50 transition-transform duration-300 chevron-icon"></i>
+          </div>
+          <div class="milestone-body hidden mt-5 pt-5 border-t border-blush-100 text-burgundy-800 leading-relaxed text-sm sm:text-base">
+            يوم 9/12 كلمت بابا وطلبت إيدك، كنت مبسوط أوي بجد.
+          </div>
+        </button>
+      </div>
+
+      <!-- Milestone 9: December 18, 2026 -->
+      <div class="reveal relative">
+        <div class="absolute -right-[33px] sm:-right-[49px] top-6 w-4 h-4 rounded-full bg-burgundy-700 ring-4 ring-blush-100"></div>
+        <button onclick="toggleMilestone(this)" class="w-full text-right glass-card rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-burgundy-700 text-white flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-ring"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-burgundy-900">18 / 12</h3>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down text-burgundy-700/50 transition-transform duration-300 chevron-icon"></i>
+          </div>
+          <div class="milestone-body hidden mt-5 pt-5 border-t border-blush-100 text-burgundy-800 leading-relaxed text-sm sm:text-base">
+            يوم 18/12 جيت البيت وكنت هطير بجد لدرجة كان نفسي أقوم أخدك ونمشي، وكنت مبسوط أوي بجد إني قعدت مع أجمل إنسانة في الدنيا دي، ومبسوط بجد إنك هتبقي مراتي.
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2.5: Most Said Phrase Counter Card -->
+  <section id="most-said" class="relative z-10 py-12 px-5 sm:px-8 max-w-4xl mx-auto">
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="reveal glass-card rounded-3xl p-8 sm:p-10 text-center border-2 border-blush-200/80 shadow-xl">
+        <div class="w-14 h-14 rounded-2xl bg-blush-100 text-blush-500 flex items-center justify-center text-2xl mx-auto mb-5 shadow-sm">
+          <i class="fa-solid fa-quote-right"></i>
+        </div>
+        <span class="text-rosegold font-bold text-sm tracking-wide">أكتر كلمة اتقالتلي منك</span>
+        <h3 class="font-amiri text-3xl sm:text-4xl font-bold text-burgundy-900 mt-3 mb-4">
+          « ربنا يخليك »
+        </h3>
+        <div class="flex items-baseline justify-center gap-1 text-blush-500 font-extrabold text-5xl sm:text-6xl my-3" dir="ltr">
+          <span>+</span>
+          <span class="phrase-counter" data-target="100">0</span>
+        </div>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-8 sm:p-10 text-center border-2 border-blush-200/80 shadow-xl">
+        <div class="w-14 h-14 rounded-2xl bg-blush-100 text-blush-500 flex items-center justify-center text-2xl mx-auto mb-5 shadow-sm">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <span class="text-rosegold font-bold text-sm tracking-wide">أكتر كلمة أنا قلتهالك</span>
+        <h3 class="font-amiri text-3xl sm:text-4xl font-bold text-burgundy-900 mt-3 mb-4">
+          « بحبك »
+        </h3>
+        <div class="flex items-baseline justify-center gap-1 text-blush-500 font-extrabold text-5xl sm:text-6xl my-3" dir="ltr">
+          <span>+</span>
+          <span class="phrase-counter" data-target="250">0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2.8: Phone Mockup Carousel ("أول مرة أعترفلك بحبي") -->
+  <section id="first-confession" class="relative z-10 py-20 px-5 sm:px-8 max-w-4xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-rosegold font-bold text-sm tracking-wide">ذكريات لا تُنسى</span>
+      <h2 class="font-amiri text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-900 mt-2 mb-3">أول مرة أعترفلك بحبي</h2>
+      <p class="text-burgundy-700/75 text-sm sm:text-base">قلّبي بين الاسكرينات من الأسهم أو بالسحب</p>
+    </div>
+
+    <div class="reveal flex items-center justify-center gap-3 sm:gap-6">
+      <!-- Previous Button (Right in RTL) -->
+      <button onclick="changePhoneSlide(-1)" aria-label="السابق" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full glass-card border-blush-200 text-burgundy-700 hover:bg-blush-500 hover:text-white flex items-center justify-center transition-all duration-300 shadow-md cursor-pointer shrink-0">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <!-- Phone Frame Mockup -->
+      <div class="relative w-full max-w-[300px] sm:max-w-[330px] bg-burgundy-900 rounded-[2.8rem] p-3 shadow-2xl border-4 border-burgundy-800">
+        <!-- Top Notch / Dynamic Island -->
+        <div class="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-5 bg-burgundy-900 rounded-full z-20 flex items-center justify-center">
+          <div class="w-2 h-2 rounded-full bg-burgundy-700/60 mr-auto ml-3"></div>
+        </div>
+
+        <!-- Phone Screen -->
+        <div id="phoneScreen" class="relative w-full aspect-[9/19] bg-blush-50 rounded-[2.2rem] overflow-hidden select-none">
+          <!-- Slides: 1.jpeg to 12.jpeg (ضع الصور في نفس الفولدر مع ملف الـ HTML) -->
+          <img src="1.jpeg" alt="اسكرين الاعتراف الأول 1" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/ffe4e8/881337?text=1.jpeg'">
+          <img src="2.jpeg" alt="اسكرين الاعتراف الأول 2" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/fecdd6/6b0f2c?text=2.jpeg'">
+          <img src="3.jpeg" alt="اسكرين الاعتراف الأول 3" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/fff5f6/4c0519?text=3.jpeg'">
+          <img src="4.jpeg" alt="اسكرين الاعتراف الأول 4" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/ffe4e8/881337?text=4.jpeg'">
+          <img src="5.jpeg" alt="اسكرين الاعتراف الأول 5" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/fecdd6/6b0f2c?text=5.jpeg'">
+          <img src="6.jpeg" alt="اسكرين الاعتراف الأول 6" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/fff5f6/4c0519?text=6.jpeg'">
+          <img src="7.jpeg" alt="اسكرين الاعتراف الأول 7" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/ffe4e8/881337?text=7.jpeg'">
+          <img src="8.jpeg" alt="اسكرين الاعتراف الأول 8" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/fecdd6/6b0f2c?text=8.jpeg'">
+          <img src="9.jpeg" alt="اسكرين الاعتراف الأول 9" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/fff5f6/4c0519?text=9.jpeg'">
+          <img src="10.jpeg" alt="اسكرين الاعتراف الأول 10" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/ffe4e8/881337?text=10.jpeg'">
+          <img src="11.jpeg" alt="اسكرين الاعتراف الأول 11" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/fecdd6/6b0f2c?text=11.jpeg'">
+          <img src="12.jpeg" alt="اسكرين الاعتراف الأول 12" class="phone-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500" onerror="this.src='https://placehold.co/360x760/fff5f6/4c0519?text=12.jpeg'">
+
+          <!-- Bottom Home Indicator -->
+          <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-28 h-1 bg-burgundy-900/30 rounded-full z-20"></div>
+        </div>
+      </div>
+
+      <!-- Next Button (Left in RTL) -->
+      <button onclick="changePhoneSlide(1)" aria-label="التالي" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full glass-card border-blush-200 text-burgundy-700 hover:bg-blush-500 hover:text-white flex items-center justify-center transition-all duration-300 shadow-md cursor-pointer shrink-0">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+    </div>
+
+    <!-- Counter & Dots Indicator -->
+    <div class="flex flex-col items-center gap-3 mt-6 reveal">
+      <div id="phoneCounter" class="text-xs font-bold text-burgundy-700/80 bg-white/80 border border-blush-200 px-3 py-1 rounded-full shadow-sm" dir="ltr">1 / 12</div>
+      <div id="phoneDots" class="flex flex-wrap items-center justify-center gap-1.5 max-w-xs">
+        <button onclick="goToPhoneSlide(0)" aria-label="شريحة 1" class="phone-dot w-6 h-2 rounded-full bg-blush-500 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="goToPhoneSlide(1)" aria-label="شريحة 2" class="phone-dot w-2 h-2 rounded-full bg-blush-200 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="goToPhoneSlide(2)" aria-label="شريحة 3" class="phone-dot w-2 h-2 rounded-full bg-blush-200 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="goToPhoneSlide(3)" aria-label="شريحة 4" class="phone-dot w-2 h-2 rounded-full bg-blush-200 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="goToPhoneSlide(4)" aria-label="شريحة 5" class="phone-dot w-2 h-2 rounded-full bg-blush-200 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="goToPhoneSlide(5)" aria-label="شريحة 6" class="phone-dot w-2 h-2 rounded-full bg-blush-200 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="goToPhoneSlide(6)" aria-label="شريحة 7" class="phone-dot w-2 h-2 rounded-full bg-blush-200 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="goToPhoneSlide(7)" aria-label="شريحة 8" class="phone-dot w-2 h-2 rounded-full bg-blush-200 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="goToPhoneSlide(8)" aria-label="شريحة 9" class="phone-dot w-2 h-2 rounded-full bg-blush-200 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="goToPhoneSlide(9)" aria-label="شريحة 10" class="phone-dot w-2 h-2 rounded-full bg-blush-200 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="goToPhoneSlide(10)" aria-label="شريحة 11" class="phone-dot w-2 h-2 rounded-full bg-blush-200 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="goToPhoneSlide(11)" aria-label="شريحة 12" class="phone-dot w-2 h-2 rounded-full bg-blush-200 transition-all duration-300 cursor-pointer"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive Love Letter Envelope ("رسالة من القلب") -->
+  <section id="letter" class="relative z-10 py-24 px-5 sm:px-8 max-w-3xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-rosegold font-bold text-sm tracking-wide">كلام من قلبي</span>
+      <h2 class="font-amiri text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-900 mt-2 mb-3">رسالة ليكي يا رومي</h2>
+      <p class="text-burgundy-700/75 text-sm sm:text-base">اضغطي على الظرف علشان تفتحي الرسالة</p>
+    </div>
+
+    <div id="envelopeContainer" class="reveal envelope-wrapper cursor-pointer select-none" onclick="toggleEnvelope()">
+      <div class="relative glass-card rounded-3xl overflow-hidden border-2 border-blush-200/80 shadow-xl transition-all duration-500 hover:border-blush-300">
+        <!-- Envelope Top Flap -->
+        <div class="envelope-flap relative z-10 bg-gradient-to-b from-blush-100 to-blush-200/80 px-6 py-10 sm:py-12 text-center border-b border-blush-200">
+          <div class="w-16 h-16 rounded-full bg-burgundy-700 text-white flex items-center justify-center text-2xl mx-auto shadow-lg ring-4 ring-white/80 mb-4 transition-transform duration-300 hover:scale-110">
+            <i class="fa-solid fa-envelope-open-text"></i>
+          </div>
+          <p class="font-amiri text-2xl font-bold text-burgundy-900">اضغطي هنا لفتح الرسالة</p>
+          <p class="text-xs text-burgundy-700/70 mt-1">مكتوبة بكل حب لـ رومي ❤️</p>
+        </div>
+
+        <!-- Letter Body Content -->
+        <div class="letter-content bg-white/95">
+          <div class="p-7 sm:p-10 text-burgundy-900 leading-loose text-base sm:text-lg space-y-4">
+           <p class="font-amiri text-2xl sm:text-3xl font-bold text-blush-500">يا رومي، يا كل حياتي،</p>
+            <p>
+              لو سألوني إيه هي المعجزة اللي ربنا أكرمني بيها في الدنيا دي، هقول اسمك من غير تردد. إنتي مش مجرد حب عدّى في العمر، إنتي العمر نفسه، والنَفَس اللي بيكملني، والسكينة اللي لما بتقرب مني الدنيا كلها بتسكت وتهدى.
+            </p>
+            <p>
+              في عينيكِ لقيت وطني، وفي صوتك لقيت بيتي، وفي وجودك عرفت يعني إيه إنسان يحس إنه ملك الدنيا وما عليها. بحبك حب لا تهزه الأيام ولا تضعفه المسافات ولا يغيّره أي ظرف؛ حب ثابت زي الجبال، ودافي زي دعوة أم، وصادق لحد آخر نبضة في قلبي.
+            </p>
+            <p>
+              ومهما حصل، ومهما كبرت مسؤوليات الدنيا، هتفضلي دايماً اختياري الأول والأخير، واليقين اللي بتمسك بيه وسط أي عاصفة. لو في لحظة قصرت أو زعلتك، فـ أنا آسف من كل قلبي.. لأن وجودك ورضاكِ أغلى عندي من أي حاجة في الوجود.
+            </p>
+            <div class="pt-5 border-t border-blush-100 text-left">
+              <p class="font-amiri text-2xl font-bold text-burgundy-800">إلى الأبد ومن كل قلبي،</p>
+              <p class="text-rosegold font-bold text-lg">يوسف ❤️</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Promises for 2027 -->
+  <section id="promises" class="relative z-10 py-24 px-5 sm:px-8 max-w-4xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <span class="text-rosegold font-bold text-sm tracking-wide">صفحة جديدة</span>
+      <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-burgundy-900 mt-2 mb-3">وعودي ليكي في 2027</h2>
+      <p class="text-burgundy-700/75 text-sm sm:text-base">اضغطي على كل وعد علشان تعلميه بالقلب</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-5 reveal">
+      <button onclick="togglePromise(this)" class="promise-card glass-card rounded-3xl p-6 text-right flex items-start gap-4 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+        <div class="w-10 h-10 rounded-full bg-blush-100 text-blush-300 flex items-center justify-center text-lg shrink-0 transition-colors duration-300 promise-icon">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-burgundy-900 text-lg mb-1">الاحتواء والأمان</h3>
+          <p class="text-sm text-burgundy-700/80 leading-relaxed">هكون دايماً سندك وأمانك وقت الزعل قبل وقت الفرح.</p>
+        </div>
+      </button>
+
+      <button onclick="togglePromise(this)" class="promise-card glass-card rounded-3xl p-6 text-right flex items-start gap-4 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+        <div class="w-10 h-10 rounded-full bg-blush-100 text-blush-300 flex items-center justify-center text-lg shrink-0 transition-colors duration-300 promise-icon">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-burgundy-900 text-lg mb-1">الاهتمام والتقدير</h3>
+          <p class="text-sm text-burgundy-700/80 leading-relaxed">هتفضلي دايماً أول أولوياتي، وكل تفصيلة تخصك هتكون مهمة عندي.</p>
+        </div>
+      </button>
+
+      <button onclick="togglePromise(this)" class="promise-card glass-card rounded-3xl p-6 text-right flex items-start gap-4 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+        <div class="w-10 h-10 rounded-full bg-blush-100 text-blush-300 flex items-center justify-center text-lg shrink-0 transition-colors duration-300 promise-icon">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-burgundy-900 text-lg mb-1">الهدوء والصبر</h3>
+          <p class="text-sm text-burgundy-700/80 leading-relaxed">هسمعلك دايماً بقلبي قبل عقلي، وهفهمك مهما حصل.</p>
+        </div>
+      </button>
+
+      <button onclick="togglePromise(this)" class="promise-card glass-card rounded-3xl p-6 text-right flex items-start gap-4 transition-all duration-300 hover:border-blush-300 cursor-pointer">
+        <div class="w-10 h-10 rounded-full bg-blush-100 text-blush-300 flex items-center justify-center text-lg shrink-0 transition-colors duration-300 promise-icon">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-burgundy-900 text-lg mb-1">حب يكبر كل يوم</h3>
+          <p class="text-sm text-burgundy-700/80 leading-relaxed">هفضل أحبك وأختارك من جديد كل يوم طول العمر.</p>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Section 5: Final Question & Celebration -->
+  <section id="final" class="relative z-10 py-28 px-6 text-center bg-gradient-to-t from-blush-100/70 via-blush-50/40 to-cream">
+    <div class="max-w-2xl mx-auto reveal">
+      <div class="w-20 h-20 rounded-full bg-white shadow-lg border border-blush-200 flex items-center justify-center text-blush-500 text-3xl mx-auto mb-8">
+        <i class="fa-solid fa-rings-wedding fa-heart"></i>
+      </div>
+
+      <h2 class="font-amiri text-3xl sm:text-5xl font-bold text-burgundy-900 leading-snug mb-6">
+        تكملي معايا العمر كله بنفس الحلاوة دي يا رومي؟
+      </h2>
+
+      <p class="text-burgundy-700/80 text-base sm:text-lg mb-10">
+        سنة 2027 هتبدأ وإحنا مع بعض، وأنا أسعد إنسان في الدنيا بيكي.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button onclick="celebrate(event)" class="px-10 py-4 rounded-full bg-blush-500 hover:bg-blush-400 text-white font-bold text-lg shadow-xl shadow-blush-500/30 transition-all duration-300 hover:scale-105 cursor-pointer">
+          أكيد طبعاً ❤️
+        </button>
+      </div>
+
+      <!-- Hidden Celebration Message -->
+      <div id="celebrationMsg" class="hidden mt-10 p-6 sm:p-8 rounded-3xl glass-card border-blush-300 text-burgundy-900">
+        <p class="font-amiri text-2xl sm:text-3xl font-bold text-blush-500 mb-2">بحبك يا أحلى رومي في الدنيا! ❤️</p>
+        <p class="text-sm sm:text-base text-burgundy-800">ربنا يخليكي ليا وما يحرمنيش منك أبداً، وعقبال العمر كله سوا.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 py-8 text-center text-xs sm:text-sm text-burgundy-700/60 bg-blush-100/70">
+    صُنعت بكل حب إلى رومي — 2026 / 2027 ❤️
+  </footer>
+
+  <script>
+    // Toggle Timeline Milestone accordion
+    function toggleMilestone(button) {
+      const body = button.querySelector('.milestone-body');
+      const icon = button.querySelector('.chevron-icon');
+      if (!body) return;
+
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      if (icon) {
+        icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    }
+
+    // Toggle Interactive Love Letter Envelope
+    function toggleEnvelope() {
+      const container = document.getElementById('envelopeContainer');
+      if (container) {
+        container.classList.toggle('envelope-open');
+      }
+    }
+
+    // Toggle Promise Card Heart
+    function togglePromise(card) {
+      const iconWrap = card.querySelector('.promise-icon');
+      if (!iconWrap) return;
+
+      const isActive = iconWrap.classList.contains('bg-blush-500');
+      if (isActive) {
+        iconWrap.classList.remove('bg-blush-500', 'text-white');
+        iconWrap.classList.add('bg-blush-100', 'text-blush-300');
+        card.classList.remove('border-blush-400');
+      } else {
+        iconWrap.classList.remove('bg-blush-100', 'text-blush-300');
+        iconWrap.classList.add('bg-blush-500', 'text-white');
+        card.classList.add('border-blush-400');
+      }
+    }
+
+    // Celebration Hearts Burst
+    function celebrate(event) {
+      const msg = document.getElementById('celebrationMsg');
+      if (msg) {
+        msg.classList.remove('hidden');
+      }
+
+      const originX = event ? event.clientX : window.innerWidth / 2;
+      const originY = event ? event.clientY : window.innerHeight / 2;
+      const emojis = ['❤️', '💖', '💕', '🌹', '✨'];
+
+      for (let i = 0; i < 32; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'burst-heart text-2xl sm:text-3xl';
+        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = originX + 'px';
+        heart.style.top = originY + 'px';
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 90 + Math.random() * 240;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 80;
+        const rot = (Math.random() - 0.5) * 90;
+
+        heart.style.setProperty('--tx', `${tx}px`);
+        heart.style.setProperty('--ty', `${ty}px`);
+        heart.style.setProperty('--rot', `${rot}deg`);
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }
+    }
+
+    // Floating Background Particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      if (!container) return;
+
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('i');
+        el.className = 'fa-solid fa-heart floating-particle text-blush-300';
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.fontSize = `${12 + Math.random() * 18}px`;
+        el.style.animationDuration = `${9 + Math.random() * 12}s`;
+        el.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(el);
+      }
+    }
+
+    // Scroll Reveal Observer
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach(el => el.classList.add('active'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elements.forEach(el => observer.observe(el));
+    }
+
+    // Animated Counter for Most Said Phrase
+    function initPhraseCounter() {
+      const counters = document.querySelectorAll('.phrase-counter');
+      if (!counters.length) return;
+
+      const animateCounter = (counter) => {
+        if (counter.dataset.animated === 'true') return;
+        counter.dataset.animated = 'true';
+
+        const target = parseInt(counter.getAttribute('data-target'), 10) || 100;
+        const duration = 1800; // 1.8 seconds
+        const startTime = performance.now();
+
+        function update(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out cubic
+          const easeProgress = 1 - Math.pow(1 - progress, 3);
+          const current = Math.floor(easeProgress * target);
+          counter.textContent = current;
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            counter.textContent = target;
+          }
+        }
+        requestAnimationFrame(update);
+      };
+
+      if (!('IntersectionObserver' in window)) {
+        counters.forEach(animateCounter);
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+
+      counters.forEach(counter => observer.observe(counter));
+    }
+
+    // Phone Mockup Carousel Logic
+    let currentPhoneSlide = 0;
+
+    function updatePhoneCarousel() {
+      const slides = document.querySelectorAll('.phone-slide');
+      const dots = document.querySelectorAll('.phone-dot');
+      const counter = document.getElementById('phoneCounter');
+      if (!slides.length) return;
+
+      slides.forEach((slide, index) => {
+        if (index === currentPhoneSlide) {
+          slide.classList.remove('opacity-0', 'pointer-events-none');
+          slide.classList.add('opacity-100');
+        } else {
+          slide.classList.remove('opacity-100');
+          slide.classList.add('opacity-0', 'pointer-events-none');
+        }
+      });
+
+      dots.forEach((dot, index) => {
+        if (index === currentPhoneSlide) {
+          dot.classList.remove('w-2', 'bg-blush-200');
+          dot.classList.add('w-6', 'bg-blush-500');
+        } else {
+          dot.classList.remove('w-6', 'bg-blush-500');
+          dot.classList.add('w-2', 'bg-blush-200');
+        }
+      });
+
+      if (counter) {
+        counter.textContent = `${currentPhoneSlide + 1} / ${slides.length}`;
+      }
+    }
+
+    function changePhoneSlide(direction) {
+      const slides = document.querySelectorAll('.phone-slide');
+      if (!slides.length) return;
+      currentPhoneSlide = (currentPhoneSlide + direction + slides.length) % slides.length;
+      updatePhoneCarousel();
+    }
+
+    function goToPhoneSlide(index) {
+      currentPhoneSlide = index;
+      updatePhoneCarousel();
+    }
+
+    function initPhoneTouchSwipe() {
+      const screen = document.getElementById('phoneScreen');
+      if (!screen) return;
+      let startX = 0;
+      let endX = 0;
+
+      screen.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      screen.addEventListener('touchend', (e) => {
+        endX = e.changedTouches[0].screenX;
+        const diff = startX - endX;
+        if (Math.abs(diff) > 40) {
+          // Swipe left/right
+          changePhoneSlide(diff > 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      initScrollReveal();
+      initPhraseCounter();
+      initPhoneTouchSwipe();
+    });
+  </script>
+</body>
+</html>
